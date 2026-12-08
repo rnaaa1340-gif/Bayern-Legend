@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FC Bayern Munich - Skema & Pemain Legenda Sepanjang Masa</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Oswald for sports broadcast typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for crisp sports & trophy icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Oswald', 'sans-serif'],
+                    },
+                    colors: {
+                        bayern: {
+                            red: '#DC052D',
+                            darkRed: '#9E001C',
+                            blue: '#0066B2',
+                            navy: '#0B132B',
+                            slate: '#131B2E',
+                            card: '#1A243B',
+                            gold: '#F59E0B'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Realistic Football Pitch Styling */
+        .football-pitch {
+            background-color: #166534;
+            background-image: 
+                /* Subtle grass mowing stripes */
+                repeating-linear-gradient(
+                    0deg,
+                    rgba(255, 255, 255, 0.04) 0px,
+                    rgba(255, 255, 255, 0.04) 40px,
+                    rgba(0, 0, 0, 0.06) 40px,
+                    rgba(0, 0, 0, 0.06) 80px
+                ),
+                radial-gradient(circle at 50% 50%, #1b7a40 0%, #114d28 100%);
+            box-shadow: inset 0 0 50px rgba(0, 0, 0, 0.55);
+        }
+
+        .pitch-line {
+            border-color: rgba(255, 255, 255, 0.55);
+        }
+
+        /* Player Node Animation & Broadcast Hover Effects */
+        .player-node {
+            transition: all 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+            transform: translate(-50%, -50%);
+        }
+
+        .player-node:hover {
+            transform: translate(-50%, -56%) scale(1.08);
+            z-index: 30;
+        }
+
+        .player-node.selected .jersey-badge {
+            box-shadow: 0 0 0 3px #F59E0B, 0 10px 25px rgba(220, 5, 45, 0.8);
+            transform: scale(1.06);
+        }
+
+        /* Bayern Classic Red & White Kit Pattern */
+        .bayern-kit {
+            background: linear-gradient(135deg, #DC052D 0%, #A8001E 100%);
+            border: 2.5px solid #FFFFFF;
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.45);
+        }
+
+        .bayern-gk-kit {
+            background: linear-gradient(135deg, #1E293B 0%, #0F172A 100%);
+            border: 2.5px solid #F59E0B;
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.45);
+        }
+
+        /* Custom Scrollbar for Drawer/Lists */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0B132B;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #2D3B5E;
+            border-radius: 999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #DC052D;
+        }
+    </style>
+</head>
+<body class="bg-bayern-navy text-slate-100 min-h-screen flex flex-col selection:bg-bayern-red selection:text-white">
+
+    <!-- Top Broadcast Header -->
+    <header class="bg-gradient-to-r from-bayern-darkRed via-bayern-red to-bayern-darkRed border-b border-white/15 shadow-xl sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-4">
+            <div class="flex items-center gap-3.5">
+                <!-- Bayern Crest Emblem SVG -->
+                <div class="w-11 h-11 rounded-full bg-white p-1 shadow-md flex items-center justify-center shrink-0">
+                    <svg viewBox="0 0 100 100" class="w-full h-full">
+                        <circle cx="50" cy="50" r="48" fill="#DC052D" stroke="#0066B2" stroke-width="4"/>
+                        <circle cx="50" cy="50" r="35" fill="#FFFFFF"/>
+                        <!-- Bavarian Blue/White Diamond Pattern -->
+                        <clipPath id="innerCircle">
+                            <circle cx="50" cy="50" r="32"/>
+                        </clipPath>
+                        <g clip-path="url(#innerCircle)">
+                            <rect x="15" y="15" width="70" height="70" fill="#FFFFFF"/>
+                            <polygon points="30,15 50,15 30,35" fill="#0066B2"/>
+                            <polygon points="70,15 90,15 70,35 50,35" fill="#0066B2"/>
+                            <polygon points="15,35 30,35 15,50" fill="#0066B2"/>
+                            <polygon points="50,35 70,35 50,55 30,55" fill="#0066B2"/>
+                            <polygon points="30,55 50,55 30,75 10,75" fill="#0066B2"/>
+                            <polygon points="70,55 90,55 70,75 50,75" fill="#0066B2"/>
+                            <polygon points="50,75 70,75 50,95 30,95" fill="#0066B2"/>
+                        </g>
+                        <circle cx="50" cy="50" r="33" fill="none" stroke="#DC052D" stroke-width="3"/>
+                    </svg>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span class="text-[11px] font-bold uppercase tracking-widest bg-black/30 text-amber-300 px-2 py-0.5 rounded">
+                            <i class="fa-solid fa-trophy mr-1"></i>6x Juara Liga Champions
+                        </span>
+                        <span class="hidden sm:inline-block text-xs text-white/80 font-medium">All-Time Dream Team</span>
+                    </div>
+                    <h1 class="font-display text-xl sm:text-2xl font-bold tracking-wide uppercase text-white leading-tight">
+                        FC Bayern Munich: Skema & Legenda
+                    </h1>
+                </div>
+            </div>
+
+            <!-- Formation Tactical Switcher -->
+            <div class="flex items-center gap-2 bg-black/30 p-1.5 rounded-xl border border-white/15">
+                <span class="text-xs font-semibold text-white/80 px-2 hidden md:inline">
+                    <i class="fa-solid fa-chess-board mr-1.5 text-amber-400"></i>Formasi:
+                </span>
+                <button onclick="setFormation('4-2-3-1')" id="btn-4-2-3-1" class="formation-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all bg-white text-bayern-red shadow">
+                    4-2-3-1
+                </button>
+                <button onclick="setFormation('4-3-3')" id="btn-4-3-3" class="formation-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all text-white hover:bg-white/15">
+                    4-3-3
+                </button>
+                <button onclick="setFormation('3-4-3')" id="btn-3-4-3" class="formation-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all text-white hover:bg-white/15">
+                    3-4-3 Libero
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Notification Toast for Swaps / Actions -->
+    <div id="toast-banner" class="fixed bottom-5 right-5 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-slate-900 border border-amber-400/50 text-white px-4 py-3 rounded-xl shadow-2xl flex items-center gap-3">
+            <div class="w-8 h-8 rounded-full bg-amber-500/20 text-amber-400 flex items-center justify-center shrink-0">
+                <i class="fa-solid fa-arrows-rotate"></i>
+            </div>
+            <div>
+                <p id="toast-title" class="text-xs font-bold uppercase tracking-wider text-amber-400">Pergantian Pemain</p>
+                <p id="toast-msg" class="text-sm text-slate-200">Pemain berhasil ditukar ke lapangan.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content Container -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        
+        <!-- Swap Mode Alert Bar (Visible only when swapping bench player) -->
+        <div id="swap-instruction-bar" class="hidden mb-5 bg-amber-500/15 border border-amber-400/50 rounded-xl px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <span class="w-8 h-8 rounded-full bg-amber-500 text-slate-950 font-bold flex items-center justify-center animate-pulse">
+                    <i class="fa-solid fa-right-left"></i>
+                </span>
+                <p class="text-sm text-amber-100">
+                    Pilih pemain di lapangan yang ingin digantikan oleh <strong id="swap-target-name" class="text-amber-300 underline">Pemain Cadangan</strong>.
+                </p>
+            </div>
+            <button onclick="cancelSwap()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-white border border-white/10 transition">
+                Batal Tukar
+            </button>
+        </div>
+
+        <!-- Primary Grid: Football Pitch (Left/Center) + Legend Inspector & Tactics (Right) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            
+            <!-- Left Column (7 cols): Interactive Tactical Pitch & Legends Bench -->
+            <div class="lg:col-span-7 flex flex-col gap-6">
+                
+                <!-- Pitch Header Info -->
+                <div class="bg-bayern-card rounded-2xl p-4 border border-white/10 flex flex-wrap items-center justify-between gap-3 shadow-lg">
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping"></span>
+                            <h2 id="formation-title" class="font-display text-lg font-bold tracking-wide uppercase text-white">
+                                Skema 4-2-3-1 — Era Keemasan & Robbery
+                            </h2>
+                        </div>
+                        <p id="formation-subtitle" class="text-xs text-slate-400 mt-0.5">
+                            Klik ikon pemain di lapangan untuk melihat statistik, trofi, dan peran taktis.
+                        </p>
+                    </div>
+                    <button onclick="resetLineup()" class="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-semibold text-slate-300 hover:text-white transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-rotate-left text-bayern-red"></i> Reset Starting XI
+                    </button>
+                </div>
+
+                <!-- Interactive Football Pitch Container -->
+                <div class="relative w-full aspect-[4/4.7] sm:aspect-[4/4.3] rounded-2xl football-pitch border-2 border-white/30 overflow-hidden shadow-2xl select-none">
+                    
+                    <!-- Pitch Markings (SVG Overlay for sharp responsiveness) -->
+                    <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 100 115" preserveAspectRatio="none">
+                        <!-- Outer Touchline & Goal Lines -->
+                        <rect x="4" y="3" width="92" height="109" fill="none" stroke="rgba(255,255,255,0.55)" stroke-width="0.5"/>
+                        
+                        <!-- Halfway Line -->
+                        <line x1="4" y1="57.5" x2="96" y2="57.5" stroke="rgba(255,255,255,0.55)" stroke-width="0.5"/>
+                        
+                        <!-- Center Circle & Spot -->
+                        <circle cx="50" cy="57.5" r="11" fill="none" stroke="rgba(255,255,255,0.55)" stroke-width="0.5"/>
+                        <circle cx="50" cy="57.5" r="0.8" fill="rgba(255,255,255,0.8)"/>
+
+                        <!-- Top Penalty Area (Opponent Goal) -->
+                        <rect x="22" y="3" width="56" height="17" fill="none" stroke="rgba(255,255,255,0.55)" stroke-width="0.5"/>
+                        <rect x="36" y="3" width="28" height="6.5" fill="none" stroke="rgba(255,255,255,0.55)" stroke-width="0.5"/>
+                        <path d="M 41 20 A 10 10 0 0 0 59 20" fill="none" stroke="rgba(255,255,255,0.55)" stroke-width="0.5"/>
+                        <circle cx="50" cy="14" r="0.7" fill="rgba(255,255,255,0.8)"/>
+
+                        <!-- Bottom Penalty Area (Bayern Goal) -->
+                        <rect x="22" y="95" width="56" height="17" fill="none" stroke="rgba(255,255,255,0.55)" stroke-width="0.5"/>
+                        <rect x="36" y="105.5" width="28" height="6.5" fill="none" stroke="rgba(255,255,255,0.55)" stroke-width="0.5"/>
+                        <path d="M 41 95 A 10 10 0 0 1 59 95" fill="none" stroke="rgba(255,255,255,0.55)" stroke-width="0.5"/>
+                        <circle cx="50" cy="101" r="0.7" fill="rgba(255,255,255,0.8)"/>
+
+                        <!-- Corner Arcs -->
+                        <path d="M 4 5 A 2 2 0 0 0 6 3" fill="none" stroke="rgba(255,255,255,0.55)" stroke-width="0.5"/>
+                        <path d="M 94 3 A 2 2 0 0 0 96 5" fill="none" stroke="rgba(255,255,255,0.55)" stroke-width="0.5"/>
+                        <path d="M 4 110 A 2 2 0 0 1 6 112" fill="none" stroke="rgba(255,255,255,0.55)" stroke-width="0.5"/>
+                        <path d="M 94 112 A 2 2 0 0 1 96 110" fill="none" stroke="rgba(255,255,255,0.55)" stroke-width="0.5"/>
+                    </svg>
+
+                    <!-- Watermark Text on Pitch -->
+                    <div class="absolute inset-0 flex items-center justify-center pointer-events-none opacity-10">
+                        <span class="font-display text-5xl sm:text-7xl font-bold tracking-widest uppercase text-white">MIA SAN MIA</span>
+                    </div>
+
+                    <!-- Dynamic Player Nodes Layer -->
+                    <div id="pitch-players-layer" class="absolute inset-0 w-full h-full">
+                        <!-- Rendered via JavaScript -->
+                    </div>
+                </div>
+
+                <!-- Legends Bench Section -->
+                <div class="bg-bayern-card rounded-2xl p-4 sm:p-5 border border-white/10 shadow-xl">
+                    <div class="flex items-center justify-between mb-3.5">
+                        <div>
+                            <h3 class="font-display text-base sm:text-lg font-bold uppercase tracking-wide text-white flex items-center gap-2">
+                                <i class="fa-solid fa-users text-bayern-red"></i> Bangku Cadangan Legenda
+                            </h3>
+                            <p class="text-xs text-slate-400">Klik kartu untuk melihat profil, atau tekan <span class="text-amber-400 font-semibold">"Tukar ke Lapangan"</span> untuk memasukkan pemain.</p>
+                        </div>
+                        <span class="text-xs font-bold bg-white/10 text-slate-300 px-2.5 py-1 rounded-full">5 Ikon</span>
+                    </div>
+
+                    <div id="bench-players-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
+                        <!-- Rendered via JavaScript -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column (5 cols): Selected Player Detail Card + Tactical Breakdown -->
+            <div class="lg:col-span-5 flex flex-col gap-6 lg:sticky lg:top-24">
+                
+                <!-- Detailed Legend Profile Panel -->
+                <div id="player-detail-card" class="bg-bayern-card rounded-2xl border border-white/15 overflow-hidden shadow-2xl">
+                    <!-- Top Banner with Jersey Number & Role -->
+                    <div class="bg-gradient-to-br from-bayern-red via-bayern-darkRed to-slate-900 p-5 relative overflow-hidden">
+                        <!-- Large Faded Number Background -->
+                        <div id="detail-bg-number" class="absolute -right-3 -bottom-6 font-display text-9xl font-bold text-white/10 select-none pointer-events-none">
+                            5
+                        </div>
+
+                        <div class="relative z-10 flex items-start justify-between gap-4">
+                            <div class="flex items-center gap-3.5">
+                                <div id="detail-jersey-circle" class="w-14 h-14 rounded-2xl bayern-kit flex flex-col items-center justify-center shrink-0">
+                                    <span class="text-[10px] font-bold uppercase tracking-wider text-white/80 leading-none">NO</span>
+                                    <span id="detail-number" class="font-display text-2xl font-bold text-white leading-none mt-0.5">5</span>
+                                </div>
+                                <div>
+                                    <div class="flex items-center gap-2 flex-wrap">
+                                        <span id="detail-position-badge" class="px-2 py-0.5 rounded text-[11px] font-extrabold uppercase bg-white text-bayern-red">
+                                            CB / LIBERO
+                                        </span>
+                                        <span id="detail-era" class="text-xs font-semibold text-amber-300">
+                                            1964–1977
+                                        </span>
+                                    </div>
+                                    <h2 id="detail-name" class="font-display text-2xl font-bold text-white tracking-wide mt-1">
+                                        Franz Beckenbauer
+                                    </h2>
+                                    <p id="detail-nickname" class="text-xs text-white/80 italic">
+                                        "Der Kaiser"
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Stats & Tactical Role Content -->
+                    <div class="p-5 space-y-5">
+                        <!-- Key Numbers Grid -->
+                        <div class="grid grid-cols-3 gap-2.5 text-center">
+                            <div class="bg-bayern-navy/80 rounded-xl p-3 border border-white/5">
+                                <p class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Penampilan</p>
+                                <p id="detail-apps" class="font-display text-xl font-bold text-white mt-0.5">582</p>
+                            </div>
+                            <div class="bg-bayern-navy/80 rounded-xl p-3 border border-white/5">
+                                <p class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Gol / Clean Sheet</p>
+                                <p id="detail-goals" class="font-display text-xl font-bold text-amber-400 mt-0.5">74 Gol</p>
+                            </div>
+                            <div class="bg-bayern-navy/80 rounded-xl p-3 border border-white/5">
+                                <p class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Liga Champions</p>
+                                <p id="detail-ucl" class="font-display text-xl font-bold text-emerald-400 mt-0.5">3x</p>
+                            </div>
+                        </div>
+
+                        <!-- Tactical Role Description -->
+                        <div>
+                            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5 flex items-center gap-1.5">
+                                <i class="fa-solid fa-crosshairs text-bayern-red"></i> Peran Taktis & Gaya Bermain
+                            </h4>
+                            <p id="detail-role-desc" class="text-sm text-slate-200 leading-relaxed bg-bayern-navy/50 p-3.5 rounded-xl border border-white/5">
+                                Pencipta peran modern Sweeper/Libero yang elegan. Mengatur serangan langsung dari lini pertahanan dengan visi umpan jarak jauh dan ketenangan luar biasa.
+                            </p>
+                        </div>
+
+                        <!-- Major Trophies List -->
+                        <div>
+                            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2 flex items-center gap-1.5">
+                                <i class="fa-solid fa-award text-amber-400"></i> Prestasi Utama Bersama Bayern
+                            </h4>
+                            <div id="detail-trophies" class="flex flex-wrap gap-1.5">
+                                <!-- Trophy tags injected here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tactical Breakdown Panel ("Analisis Skema & Filosofi") -->
+                <div class="bg-bayern-card rounded-2xl p-5 border border-white/10 shadow-xl">
+                    <div class="flex items-center gap-2.5 mb-3">
+                        <div class="w-8 h-8 rounded-lg bg-bayern-red/20 text-bayern-red flex items-center justify-center">
+                            <i class="fa-solid fa-chalkboard-user"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-display text-base font-bold uppercase tracking-wide text-white">
+                                Analisis Skema & Filosofi
+                            </h3>
+                            <p class="text-[11px] text-slate-400">Identitas Taktis FC Bayern Munich</p>
+                        </div>
+                    </div>
+
+                    <div id="tactical-analysis-content" class="space-y-3 text-xs sm:text-sm text-slate-300 leading-relaxed">
+                        <p>
+                            <strong class="text-white">1. Poros Ganda & Dominasi Lini Tengah:</strong> Duet <span class="text-amber-300 font-semibold">Lothar Matthäus</span> dan <span class="text-amber-300 font-semibold">Bastian Schweinsteiger</span> menjadi jantung transisi permainan—menggabungkan agresivitas merebut bola, jarak jelajah tinggi, dan distribusi bola akurat.
+                        </p>
+                        <p>
+                            <strong class="text-white">2. Sayap Mematikan ("Robbery") & Raumdeuter:</strong> <span class="text-amber-300 font-semibold">Arjen Robben</span> (kanan) dan <span class="text-amber-300 font-semibold">Franck Ribéry</span> (kiri) melakukan penetrasi *inverted winger* untuk membuka ruang bagi <span class="text-amber-300 font-semibold">Thomas Müller</span> sang *Raumdeuter* (penafsir ruang).
+                        </p>
+                        <p>
+                            <strong class="text-white">3. Warisan Libero & Mesin Gol:</strong> Di belakang, <span class="text-amber-300 font-semibold">Franz Beckenbauer</span> membangun serangan dari bawah dengan presisi, sementara di depan <span class="text-amber-300 font-semibold">Gerd Müller</span> mengeksekusi setiap peluang di kotak penalti dengan insting predator tiada tanding.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-950/80 border-t border-white/10 py-4 px-4 mt-8">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-400">
+            <p><strong class="text-white">FC Bayern München All-Time Legends XI</strong> — Papan Taktik Interaktif</p>
+            <p class="italic text-bayern-red font-semibold">"Mia san Mia" (Kami adalah Kami)</p>
+        </div>
+    </footer>
+
+    <!-- Application Data & Interactive Logic -->
+    <script>
+        // Master Database of FC Bayern Munich Legends
+        const LEGENDS_DB = {
+            kahn: {
+                id: 'kahn',
+                name: 'Oliver Kahn',
+                shortName: 'O. Kahn',
+                nickname: '"Der Titan"',
+                number: 1,
+                posCode: 'GK',
+                posLabel: 'Penjaga Gawang',
+                era: '1994–2008',
+                apps: '632',
+                goalsOrCleanSheets: '247 Clean Sheet',
+                uclCount: '1x (2001)',
+                isGK: true,
+                roleDesc: 'Kiper legendaris dengan mentalitas baja, refleks jarak dekat luar biasa, dan kepemimpinan vokal yang mengintimidasi penyerang lawan. Satu-satunya kiper yang pernah meraih Bola Emas Piala Dunia.',
+                trophies: ['1x Liga Champions', '8x Bundesliga', '6x DFB-Pokal', '1x Piala UEFA', '1x Piala Interkontinental']
+            },
+            lahm: {
+                id: 'lahm',
+                name: 'Philipp Lahm',
+                shortName: 'P. Lahm',
+                nickname: '"Magic Dwarf"',
+                number: 21,
+                posCode: 'RB',
+                posLabel: 'Bek Kanan / Inverted Fullback',
+                era: '2002–2017',
+                apps: '517',
+                goalsOrCleanSheets: '16 Gol / 70 Assist',
+                uclCount: '1x (2013)',
+                isGK: false,
+                roleDesc: 'Kapten peraih Treble 2013 dengan kecerdasan taktis tertinggi. Tidak pernah mendapat kartu merah sepanjang kariernya, mampu bermain sama baiknya di sisi kanan, kiri, maupun gelandang bertahan.',
+                trophies: ['1x Liga Champions', '8x Bundesliga', '6x DFB-Pokal', '1x Piala Dunia Antarklub']
+            },
+            beckenbauer: {
+                id: 'beckenbauer',
+                name: 'Franz Beckenbauer',
+                shortName: 'Beckenbauer',
+                nickname: '"Der Kaiser"',
+                number: 5,
+                posCode: 'CB',
+                posLabel: 'Bek Tengah / Libero',
+                era: '1964–1977',
+                apps: '582',
+                goalsOrCleanSheets: '74 Gol',
+                uclCount: '3x (1974–1976)',
+                isGK: false,
+                roleDesc: 'Pencipta peran modern Sweeper/Libero yang elegan. Mengatur serangan langsung dari lini pertahanan dengan visi umpan jarak jauh, kontrol bola memukau, dan ketenangan luar biasa.',
+                trophies: ['3x Piala Eropa (UCL)', '4x Bundesliga', '4x DFB-Pokal', '2x Ballon d\'Or']
+            },
+            augenthaler: {
+                id: 'augenthaler',
+                name: 'Klaus Augenthaler',
+                shortName: 'Augenthaler',
+                nickname: '"Auge"',
+                number: 5,
+                posCode: 'CB',
+                posLabel: 'Bek Tengah / Sweeper',
+                era: '1976–1991',
+                apps: '551',
+                goalsOrCleanSheets: '73 Gol',
+                uclCount: 'Runner-up (1982, 1987)',
+                isGK: false,
+                roleDesc: 'Penerus takhta Libero setelah era Beckenbauer. Dikenal karena tekel bersih yang kokoh, duel udara dominan, serta tembakan jarak jauh yang sering memecah kebuntuan.',
+                trophies: ['7x Bundesliga', '3x DFB-Pokal', '3x Piala Super Jerman']
+            },
+            breitner: {
+                id: 'breitner',
+                name: 'Paul Breitner',
+                shortName: 'P. Breitner',
+                nickname: '"Der Afro"',
+                number: 3,
+                posCode: 'LB',
+                posLabel: 'Bek Kiri / Box-to-Box',
+                era: '1970–1974, 1978–1983',
+                apps: '350',
+                goalsOrCleanSheets: '109 Gol',
+                uclCount: '1x (1974)',
+                isGK: false,
+                roleDesc: 'Bek kiri ofensif modern pertama di dunia yang gemar menusuk ke lini tengah dan mencetak gol krusial. Membentuk duet ikonik "Breitnigge" bersama Karl-Heinz Rummenigge.',
+                trophies: ['1x Piala Eropa (UCL)', '5x Bundesliga', '2x DFB-Pokal']
+            },
+            matthaus: {
+                id: 'matthaus',
+                name: 'Lothar Matthäus',
+                shortName: 'L. Matthäus',
+                nickname: '"Der Terminator"',
+                number: 10,
+                posCode: 'CDM',
+                posLabel: 'Gelandang Bertahan / Box-to-Box',
+                era: '1984–1988, 1992–2000',
+                apps: '410',
+                goalsOrCleanSheets: '100 Gol',
+                uclCount: 'Runner-up (1987, 1999)',
+                isGK: false,
+                roleDesc: 'Motor penggerak lini tengah tanpa kenal lelah dengan akselerasi eksplosif, tekel keras, dan tembakan roket dari luar kotak penalti. Di akhir kariernya bertransformasi menjadi Libero kelas dunia.',
+                trophies: ['7x Bundesliga', '3x DFB-Pokal', '1x Piala UEFA', '1x Ballon d\'Or']
+            },
+            schweinsteiger: {
+                id: 'schweinsteiger',
+                name: 'Bastian Schweinsteiger',
+                shortName: 'Schweinsteiger',
+                nickname: '"Fußballgott"',
+                number: 31,
+                posCode: 'CDM',
+                posLabel: 'Gelandang Tengah / Deep-Lying Playmaker',
+                era: '2002–2015',
+                apps: '500',
+                goalsOrCleanSheets: '68 Gol / 100 Assist',
+                uclCount: '1x (2013)',
+                isGK: false,
+                roleDesc: 'Jantung permainan Bayern Munich modern. Mengontrol tempo pertandingan melalui umpan-umpan presisi, ketangguhan fisik di duel lini tengah, dan jiwa kepemimpinan luar biasa.',
+                trophies: ['1x Liga Champions', '8x Bundesliga', '7x DFB-Pokal', '1x Piala Dunia Antarklub']
+            },
+            robben: {
+                id: 'robben',
+                name: 'Arjen Robben',
+                shortName: 'A. Robben',
+                nickname: '"Mr. Wembley"',
+                number: 10,
+                posCode: 'RW',
+                posLabel: 'Sayap Kanan (Inverted Winger)',
+                era: '2009–2019',
+                apps: '309',
+                goalsOrCleanSheets: '144 Gol / 101 Assist',
+                uclCount: '1x (2013)',
+                isGK: false,
+                roleDesc: 'Legenda gerakan ikonik "Le Cut Inside" dari sisi kanan menuju kaki kiri mematikan. Pahlawan gol kemenangan di Final Liga Champions 2013 di Stadion Wembley.',
+                trophies: ['1x Liga Champions', '8x Bundesliga', '5x DFB-Pokal', '1x Piala Super UEFA']
+            },
+            muller_t: {
+                id: 'muller_t',
+                name: 'Thomas Müller',
+                shortName: 'T. Müller',
+                nickname: '"Der Raumdeuter"',
+                number: 25,
+                posCode: 'CAM',
+                posLabel: 'Gelandang Serang / Penafsir Ruang',
+                era: '2008–2025',
+                apps: '740+',
+                goalsOrCleanSheets: '245+ Gol / 270+ Assist',
+                uclCount: '2x (2013, 2020)',
+                isGK: false,
+                roleDesc: 'Pencipta peran unik "Raumdeuter" (penafsir ruang). Pergerakan tanpa bolanya yang cerdas selalu membuka celah pertahanan lawan dan memanjakan rekan setim dengan assist.',
+                trophies: ['2x Liga Champions', '12x Bundesliga', '6x DFB-Pokal', '2x Piala Dunia Antarklub']
+            },
+            ribery: {
+                id: 'ribery',
+                name: 'Franck Ribéry',
+                shortName: 'F. Ribéry',
+                nickname: '"Kaiser Franck"',
+                number: 7,
+                posCode: 'LW',
+                posLabel: 'Sayap Kiri',
+                era: '2007–2019',
+                apps: '425',
+                goalsOrCleanSheets: '124 Gol / 182 Assist',
+                uclCount: '1x (2013)',
+                isGK: false,
+                roleDesc: 'Penyihir sisi kiri dengan dribel lincah, akselerasi cepat, dan kreativitas tanpa batas. Membentuk kombinasi sayap paling ditakuti di Eropa bersama Arjen Robben.',
+                trophies: ['1x Liga Champions', '9x Bundesliga', '6x DFB-Pokal', 'Pemain Terbaik Eropa 2013']
+            },
+            muller_g: {
+                id: 'muller_g',
+                name: 'Gerd Müller',
+                shortName: 'Gerd Müller',
+                nickname: '"Der Bomber der Nation"',
+                number: 9,
+                posCode: 'ST',
+                posLabel: 'Penyerang Tengah (Poacher)',
+                era: '1964–1979',
+                apps: '607',
+                goalsOrCleanSheets: '566 Gol',
+                uclCount: '3x (1974–1976)',
+                isGK: false,
+                roleDesc: 'Penyerang paling mematikan dalam sejarah sepak bola Jerman dan Eropa. Memiliki keseimbangan tubuh rendah, putaran kilat di ruang sempit, serta insting gol yang tidak masuk akal.',
+                trophies: ['3x Piala Eropa (UCL)', '4x Bundesliga', '4x DFB-Pokal', '1x Ballon d\'Or', '7x Top Skor Bundesliga']
+            },
+
+            // BENCH LEGENDS
+            neuer: {
+                id: 'neuer',
+                name: 'Manuel Neuer',
+                shortName: 'M. Neuer',
+                nickname: '"Sweeper-Keeper"',
+                number: 1,
+                posCode: 'GK',
+                posLabel: 'Penjaga Gawang / Sweeper-Keeper',
+                era: '2011–Sekarang',
+                apps: '540+',
+                goalsOrCleanSheets: '250+ Clean Sheet',
+                uclCount: '2x (2013, 2020)',
+                isGK: true,
+                roleDesc: 'Merevolusi posisi penjaga gawang modern sebagai "Sweeper-Keeper" yang aktif memotong umpan terobosan jauh di luar kotak penalti dan memulai distribusi bola.',
+                trophies: ['2x Liga Champions', '11x Bundesliga', '5x DFB-Pokal', '2x Piala Dunia Antarklub']
+            },
+            lewandowski: {
+                id: 'lewandowski',
+                name: 'Robert Lewandowski',
+                shortName: 'Lewandowski',
+                nickname: '"Lewangoalski"',
+                number: 9,
+                posCode: 'ST',
+                posLabel: 'Penyerang Tengah Komplet',
+                era: '2014–2022',
+                apps: '375',
+                goalsOrCleanSheets: '344 Gol',
+                uclCount: '1x (2020)',
+                isGK: false,
+                roleDesc: 'Striker komplet dengan penyelesaian akhir klinis menggunakan kedua kaki maupun sundulan. Memecahkan rekor 41 gol dalam satu musim Bundesliga milik Gerd Müller.',
+                trophies: ['1x Liga Champions', '8x Bundesliga', '3x DFB-Pokal', '2x Pemain Terbaik FIFA']
+            },
+            rummenigge: {
+                id: 'rummenigge',
+                name: 'Karl-Heinz Rummenigge',
+                shortName: 'Rummenigge',
+                nickname: '"Kalle"',
+                number: 11,
+                posCode: 'ST / RW',
+                posLabel: 'Penyerang / Sayap Serang',
+                era: '1974–1984',
+                apps: '422',
+                goalsOrCleanSheets: '217 Gol',
+                uclCount: '2x (1975, 1976)',
+                isGK: false,
+                roleDesc: 'Penyerang eksplosif dengan dribel bertenaga dan kecepatan tinggi yang mendominasi Eropa di awal dekade 1980-an hingga meraih dua gelar Ballon d\'Or beruntun.',
+                trophies: ['2x Piala Eropa (UCL)', '2x Bundesliga', '2x DFB-Pokal', '2x Ballon d\'Or']
+            },
+            maier: {
+                id: 'maier',
+                name: 'Sepp Maier',
+                shortName: 'Sepp Maier',
+                nickname: '"Die Katze von Anzing"',
+                number: 1,
+                posCode: 'GK',
+                posLabel: 'Penjaga Gawang',
+                era: '1962–1979',
+                apps: '706',
+                goalsOrCleanSheets: '238 Clean Sheet',
+                uclCount: '3x (1974–1976)',
+                isGK: true,
+                roleDesc: 'Kiper utama dinasti emas Bayern tahun 1970-an. Dijuluki "Sang Kucing dari Anzing" berkat kelincahan, refleks akrobatik, dan rekor tampil dalam 442 laga Bundesliga tanpa putus.',
+                trophies: ['3x Piala Eropa (UCL)', '4x Bundesliga', '4x DFB-Pokal', '1x Piala Winners']
+            },
+            hoeness: {
+                id: 'hoeness',
+                name: 'Uli Hoeneß',
+                shortName: 'Uli Hoeneß',
+                nickname: '"Mister FC Bayern"',
+                number: 7,
+                posCode: 'RW / ST',
+                posLabel: 'Penyerang Sayap',
+                era: '1970–1979',
+                apps: '336',
+                goalsOrCleanSheets: '111 Gol',
+                uclCount: '3x (1974–1976)',
+                isGK: false,
+                roleDesc: 'Salah satu pemain sayap tercepat di Eropa pada masanya. Mencetak dua gol penting di laga ulangan Final Piala Eropa 1974 melawan Atlético Madrid sebelum menjadi arsitek manajemen klub.',
+                trophies: ['3x Piala Eropa (UCL)', '3x Bundesliga', '1x DFB-Pokal', '1x Piala Interkontinental']
+            }
+        };
+
+        // Initial Default Lineup (11 Starter IDs)
+        const DEFAULT_STARTING_IDS = [
+            'kahn',          // Slot 0: GK
+            'lahm',          // Slot 1: RB
+            'beckenbauer',   // Slot 2: CB1
+            'augenthaler',   // Slot 3: CB2
+            'breitner',      // Slot 4: LB
+            'matthaus',      // Slot 5: CDM1
+            'schweinsteiger',// Slot 6: CDM2
+            'robben',        // Slot 7: RW
+            'muller_t',      // Slot 8: CAM
+            'ribery',        // Slot 9: LW
+            'muller_g'       // Slot 10: ST
+        ];
+
+        const DEFAULT_BENCH_IDS = ['neuer', 'lewandowski', 'rummenigge', 'maier', 'hoeness'];
+
+        // Coordinate Maps for Each Tactical Formation (x: 0-100%, y: 0-100% from top opponent goal to bottom Bayern goal)
+        const FORMATIONS = {
+            '4-2-3-1': {
+                title: 'Skema 4-2-3-1 — Era Keemasan & Robbery',
+                subtitle: 'Keseimbangan poros ganda, kreativitas Raumdeuter, dan penetrasi sayap cepat.',
+                slots: [
+                    { role: 'GK',  x: 50, y: 90 },
+                    { role: 'RB',  x: 84, y: 73 },
+                    { role: 'CB',  x: 63, y: 76 },
+                    { role: 'CB',  x: 37, y: 76 },
+                    { role: 'LB',  x: 16, y: 73 },
+                    { role: 'CDM', x: 63, y: 56 },
+                    { role: 'CDM', x: 37, y: 56 },
+                    { role: 'RW',  x: 82, y: 35 },
+                    { role: 'CAM', x: 50, y: 37 },
+                    { role: 'LW',  x: 18, y: 35 },
+                    { role: 'ST',  x: 50, y: 16 }
+                ],
+                analysisHTML: `
+                    <p><strong class="text-white">1. Poros Ganda & Dominasi Lini Tengah:</strong> Duet <span class="text-amber-300 font-semibold">Lothar Matthäus</span> dan <span class="text-amber-300 font-semibold">Bastian Schweinsteiger</span> menjadi jantung transisi—menggabungkan agresivitas merebut bola dan kontrol tempo permainan.</p>
+                    <p><strong class="text-white">2. Sayap Mematikan ("Robbery") & Raumdeuter:</strong> <span class="text-amber-300 font-semibold">Arjen Robben</span> dan <span class="text-amber-300 font-semibold">Franck Ribéry</span> menusuk dari kedua sisi untuk membuka ruang bagi <span class="text-amber-300 font-semibold">Thomas Müller</span> sang <em>Raumdeuter</em>.</p>
+                    <p><strong class="text-white">3. Warisan Libero & Mesin Gol:</strong> Di belakang, <span class="text-amber-300 font-semibold">Franz Beckenbauer</span> membangun serangan dengan elegan, sementara <span class="text-amber-300 font-semibold">Gerd Müller</span> mengeksekusi setiap peluang di kotak penalti.</p>
+                `
+            },
+            '4-3-3': {
+                title: 'Skema 4-3-3 — Gegenpressing & Dominasi Penguasaan',
+                subtitle: 'Trio gelandang dinamis dengan tekanan tinggi dan serangan sayap melebar.',
+                slots: [
+                    { role: 'GK',  x: 50, y: 90 },
+                    { role: 'RB',  x: 84, y: 73 },
+                    { role: 'CB',  x: 63, y: 76 },
+                    { role: 'CB',  x: 37, y: 76 },
+                    { role: 'LB',  x: 16, y: 73 },
+                    { role: 'CM',  x: 68, y: 51 },
+                    { role: 'CDM', x: 50, y: 57 },
+                    { role: 'RW',  x: 80, y: 27 },
+                    { role: 'CM',  x: 32, y: 51 },
+                    { role: 'LW',  x: 20, y: 27 },
+                    { role: 'ST',  x: 50, y: 16 }
+                ],
+                analysisHTML: `
+                    <p><strong class="text-white">1. Segitiga Lini Tengah Fleksibel:</strong> <span class="text-amber-300 font-semibold">Schweinsteiger</span> berperan sebagai jangkar distribusi, diapit oleh daya jelajah <span class="text-amber-300 font-semibold">Matthäus</span> dan pergerakan tanpa bola <span class="text-amber-300 font-semibold">Thomas Müller</span>.</p>
+                    <p><strong class="text-white">2. Fullback Inverted ala Lahm:</strong> <span class="text-amber-300 font-semibold">Philipp Lahm</span> dan <span class="text-amber-300 font-semibold">Paul Breitner</span> bergerak masuk ke area tengah saat menguasai bola untuk menciptakan keunggulan jumlah pemain.</p>
+                    <p><strong class="text-white">3. Trisula Penyerang Klinis:</strong> <span class="text-amber-300 font-semibold">Robben</span> dan <span class="text-amber-300 font-semibold">Ribéry</span> membongkar blok rendah lawan untuk menyuplai bola matang kepada <span class="text-amber-300 font-semibold">Gerd Müller</span>.</p>
+                `
+            },
+            '3-4-3': {
+                title: 'Skema 3-4-3 — Revolusi Libero Der Kaiser',
+                subtitle: 'Formasi klasik Jerman dengan Franz Beckenbauer bebas menjelajah dari lini belakang.',
+                slots: [
+                    { role: 'GK',  x: 50, y: 90 },
+                    { role: 'RWB', x: 85, y: 52 },
+                    { role: 'LIB', x: 50, y: 73 },
+                    { role: 'CB',  x: 73, y: 75 },
+                    { role: 'LWB', x: 15, y: 52 },
+                    { role: 'CM',  x: 63, y: 53 },
+                    { role: 'CM',  x: 37, y: 53 },
+                    { role: 'RW',  x: 78, y: 26 },
+                    { role: 'CB',  x: 27, y: 75 },
+                    { role: 'LW',  x: 22, y: 26 },
+                    { role: 'ST',  x: 50, y: 16 }
+                ],
+                analysisHTML: `
+                    <p><strong class="text-white">1. Kebebasan Mutlak Sang Libero:</strong> Diapit dua bek tangguh (<span class="text-amber-300 font-semibold">Augenthaler</span> & <span class="text-amber-300 font-semibold">Müller/Beck</span>), <span class="text-amber-300 font-semibold">Franz Beckenbauer</span> bebas membawa bola keluar dari pertahanan untuk menciptakan kejutan di lini kedua.</p>
+                    <p><strong class="text-white">2. Wingback Berenergi Tinggi:</strong> <span class="text-amber-300 font-semibold">Philipp Lahm</span> dan <span class="text-amber-300 font-semibold">Paul Breitner</span> menguasai seluruh koridor sayap dari bertahan hingga membantu serangan.</p>
+                    <p><strong class="text-white">3. Tekanan Total di Sepertiga Akhir:</strong> Empat pemain di kotak tengah dan tiga penyerang murni memastikan lawan terus terkurung di wilayah pertahanannya sendiri.</p>
+                `
+            }
+        };
+
+        // Reactive State
+        let currentFormation = '4-2-3-1';
+        let startingLineup = [...DEFAULT_STARTING_IDS];
+        let benchLineup = [...DEFAULT_BENCH_IDS];
+        let selectedPlayerId = 'beckenbauer';
+        let pendingBenchSwapId = null;
+
+        // Initialize Application
+        function initApp() {
+            renderPitch();
+            renderBench();
+            selectPlayer(selectedPlayerId);
+        }
+
+        // Switch Formation
+        function setFormation(formationKey) {
+            currentFormation = formationKey;
+
+            // Update active button styles
+            document.querySelectorAll('.formation-btn').forEach(btn => {
+                btn.classList.remove('bg-white', 'text-bayern-red', 'shadow');
+                btn.classList.add('text-white', 'hover:bg-white/15');
+            });
+            const activeBtn = document.getElementById(`btn-${formationKey}`);
+            if (activeBtn) {
+                activeBtn.classList.remove('text-white', 'hover:bg-white/15');
+                activeBtn.classList.add('bg-white', 'text-bayern-red', 'shadow');
+            }
+
+            // Update Header & Tactical Breakdown text
+            const formObj = FORMATIONS[formationKey];
+            document.getElementById('formation-title').textContent = formObj.title;
+            document.getElementById('formation-subtitle').textContent = formObj.subtitle;
+            document.getElementById('tactical-analysis-content').innerHTML = formObj.analysisHTML;
+
+            renderPitch();
+        }
+
+        // Render Players on the Pitch
+        function renderPitch() {
+            const container = document.getElementById('pitch-players-layer');
+            const slots = FORMATIONS[currentFormation].slots;
+            container.innerHTML = '';
+
+            startingLineup.forEach((playerId, slotIndex) => {
+                const player = LEGENDS_DB[playerId];
+                const slot = slots[slotIndex];
+                if (!player || !slot) return;
+
+                const isSelected = player.id === selectedPlayerId;
+                const isSwapTarget = pendingBenchSwapId !== null;
+
+                const node = document.createElement('button');
+                node.type = 'button';
+                node.style.left = `${slot.x}%`;
+                node.style.top = `${slot.y}%`;
+                node.className = `player-node absolute flex flex-col items-center group focus:outline-none ${isSelected ? 'selected z-20' : 'z-10'}`;
+                node.onclick = () => handlePitchPlayerClick(slotIndex, player.id);
+
+                node.innerHTML = `
+                    <!-- Jersey Number Circle -->
+                    <div class="jersey-badge relative w-11 h-11 sm:w-13 sm:h-13 rounded-full ${player.isGK ? 'bayern-gk-kit' : 'bayern-kit'} flex items-center justify-center transition-all duration-200 ${isSwapTarget ? 'ring-4 ring-amber-400 animate-bounce' : ''}">
+                        <span class="font-display text-base sm:text-lg font-bold text-white tracking-tight">${player.number}</span>
+                        <!-- Tactical Role Tag -->
+                        <span class="absolute -top-2 -right-2 bg-slate-950 text-amber-400 border border-amber-400/40 text-[9px] font-extrabold px-1.5 py-0.2 rounded shadow">
+                            ${slot.role}
+                        </span>
+                    </div>
+                    <!-- Broadcast Nameplate -->
+                    <div class="mt-1.5 px-2 py-0.5 rounded-md ${isSelected ? 'bg-amber-500 text-slate-950 font-extrabold' : 'bg-slate-950/90 text-white font-semibold border border-white/15'} text-[10px] sm:text-xs tracking-tight shadow-lg whitespace-nowrap transition-colors">
+                        ${player.shortName}
+                    </div>
+                `;
+
+                container.appendChild(node);
+            });
+        }
+
+        // Render Legends Bench
+        function renderBench() {
+            const benchGrid = document.getElementById('bench-players-grid');
+            benchGrid.innerHTML = '';
+
+            benchLineup.forEach((playerId) => {
+                const player = LEGENDS_DB[playerId];
+                if (!player) return;
+
+                const isSelected = player.id === selectedPlayerId;
+                const isPendingSwap = player.id === pendingBenchSwapId;
+
+                const card = document.createElement('div');
+                card.className = `rounded-xl p-3 border transition-all flex flex-col justify-between gap-2.5 ${
+                    isPendingSwap 
+                        ? 'bg-amber-500/20 border-amber-400 shadow-lg' 
+                        : isSelected 
+                            ? 'bg-bayern-navy border-bayern-red shadow-md' 
+                            : 'bg-bayern-navy/60 border-white/10 hover:border-white/25'
+                }`;
+
+                card.innerHTML = `
+                    <div onclick="selectPlayer('${player.id}')" class="flex items-center gap-2.5 cursor-pointer">
+                        <div class="w-9 h-9 rounded-full ${player.isGK ? 'bayern-gk-kit' : 'bayern-kit'} flex items-center justify-center shrink-0">
+                            <span class="font-display text-sm font-bold text-white">${player.number}</span>
+                        </div>
+                        <div class="min-w-0">
+                            <p class="text-xs font-bold text-white truncate">${player.name}</p>
+                            <p class="text-[11px] text-slate-400 truncate">${player.posCode} • ${player.era}</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-1.5 pt-1 border-t border-white/5">
+                        <button type="button" onclick="selectPlayer('${player.id}')" class="flex-1 py-1 px-2 rounded bg-white/5 hover:bg-white/10 text-[11px] font-semibold text-slate-300 transition">
+                            Profil
+                        </button>
+                        <button type="button" onclick="initiateSwap('${player.id}')" class="flex-1 py-1 px-2 rounded ${isPendingSwap ? 'bg-amber-500 text-slate-950 font-bold' : 'bg-bayern-red/80 hover:bg-bayern-red text-white font-semibold'} text-[11px] transition">
+                            ${isPendingSwap ? 'Pilih Target...' : 'Tukar Masuk'}
+                        </button>
+                    </div>
+                `;
+
+                benchGrid.appendChild(card);
+            });
+        }
+
+        // Handle Click on a Pitch Player
+        function handlePitchPlayerClick(slotIndex, playerId) {
+            if (pendingBenchSwapId) {
+                executeSwap(slotIndex, pendingBenchSwapId);
+            } else {
+                selectPlayer(playerId);
+            }
+        }
+
+        // Select Player to Inspect in Detail Card
+        function selectPlayer(playerId) {
+            const player = LEGENDS_DB[playerId];
+            if (!player) return;
+
+            selectedPlayerId = playerId;
+
+            // Update Detail Panel DOM
+            document.getElementById('detail-bg-number').textContent = player.number;
+            document.getElementById('detail-number').textContent = player.number;
+            document.getElementById('detail-position-badge').textContent = player.posLabel;
+            document.getElementById('detail-era').textContent = player.era;
+            document.getElementById('detail-name').textContent = player.name;
+            document.getElementById('detail-nickname').textContent = player.nickname;
+            document.getElementById('detail-apps').textContent = player.apps;
+            document.getElementById('detail-goals').textContent = player.goalsOrCleanSheets;
+            document.getElementById('detail-ucl').textContent = player.uclCount;
+            document.getElementById('detail-role-desc').textContent = player.roleDesc;
+
+            // Update Jersey Circle styling for GK vs Outfield
+            const jerseyCircle = document.getElementById('detail-jersey-circle');
+            jerseyCircle.className = `w-14 h-14 rounded-2xl ${player.isGK ? 'bayern-gk-kit' : 'bayern-kit'} flex flex-col items-center justify-center shrink-0`;
+
+            // Render Trophies
+            const trophiesContainer = document.getElementById('detail-trophies');
+            trophiesContainer.innerHTML = player.trophies.map(trophy => `
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-amber-500/15 border border-amber-400/30 text-amber-200 text-xs font-semibold">
+                    <i class="fa-solid fa-trophy text-amber-400 text-[10px]"></i> ${trophy}
+                </span>
+            `).join('');
+
+            renderPitch();
+            renderBench();
+        }
+
+        // Initiate Substitution from Bench
+        function initiateSwap(benchPlayerId) {
+            if (pendingBenchSwapId === benchPlayerId) {
+                cancelSwap();
+                return;
+            }
+            pendingBenchSwapId = benchPlayerId;
+            const player = LEGENDS_DB[benchPlayerId];
+            document.getElementById('swap-target-name').textContent = `${player.name} (#${player.number})`;
+            document.getElementById('swap-instruction-bar').classList.remove('hidden');
+            
+            selectPlayer(benchPlayerId);
+            renderPitch();
+            renderBench();
+        }
+
+        // Cancel Substitution Mode
+        function cancelSwap() {
+            pendingBenchSwapId = null;
+            document.getElementById('swap-instruction-bar').classList.add('hidden');
+            renderPitch();
+            renderBench();
+        }
+
+        // Complete Substitution
+        function executeSwap(pitchSlotIndex, benchPlayerId) {
+            const outgoingPlayerId = startingLineup[pitchSlotIndex];
+            const benchIndex = benchLineup.indexOf(benchPlayerId);
+
+            if (benchIndex === -1) return;
+
+            // Perform swap
+            startingLineup[pitchSlotIndex] = benchPlayerId;
+            benchLineup[benchIndex] = outgoingPlayerId;
+
+            const inPlayer = LEGENDS_DB[benchPlayerId];
+            const outPlayer = LEGENDS_DB[outgoingPlayerId];
+
+            pendingBenchSwapId = null;
+            document.getElementById('swap-instruction-bar').classList.add('hidden');
+
+            selectPlayer(benchPlayerId);
+            showToast('Pergantian Pemain', `${inPlayer.name} masuk menggantikan ${outPlayer.name}.`);
+        }
+
+        // Reset Lineup to Default Starting XI
+        function resetLineup() {
+            startingLineup = [...DEFAULT_STARTING_IDS];
+            benchLineup = [...DEFAULT_BENCH_IDS];
+            pendingBenchSwapId = null;
+            document.getElementById('swap-instruction-bar').classList.add('hidden');
+            selectPlayer('beckenbauer');
+            showToast('Lineup Direset', 'Formasi dikembalikan ke Starting XI Legenda utama.');
+        }
+
+        // Non-intrusive Toast Notification
+        let toastTimeout = null;
+        function showToast(title, message) {
+            const toast = document.getElementById('toast-banner');
+            document.getElementById('toast-title').textContent = title;
+            document.getElementById('toast-msg').textContent = message;
+
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.remove('translate-y-0', 'opacity-100');
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 3200);
+        }
+
+        // Start on Window Load
+        window.onload = initApp;
+    </script>
+</body>
+</html>
